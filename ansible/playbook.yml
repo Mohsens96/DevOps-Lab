@@ -1,0 +1,17 @@
+---
+- name: Local infrastructure automation exercise
+  hosts: lab
+  gather_facts: false
+  tasks:
+    - name: Create a practice directory
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/devops-lab-demo"
+        state: directory
+        mode: '0750'
+    - name: Write a managed configuration example
+      ansible.builtin.copy:
+        dest: "{{ lookup('env', 'HOME') }}/devops-lab-demo/example.conf"
+        content: |
+          environment=lab
+          service=demo
+        mode: '0640'
